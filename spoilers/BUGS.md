@@ -1,4 +1,4 @@
-# ⚠️ Spoilers: every bug, explained
+# Spoilers: every bug, explained
 
 Stop here if you're still hunting! Each entry gives what the bug does, why it happens in real code, and how a test can catch it.
 

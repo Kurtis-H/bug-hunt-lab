@@ -166,7 +166,7 @@ if (baseline.failed > 0) {
 }
 console.log(`${total} tests pass. ✓`);
 if (baseline.flaky) {
-  console.log(`⚠️  ${baseline.flaky} passed only on retry (flaky): ${baseline.flakyTitles.join('; ')}`);
+  console.log(`Warning: ${baseline.flaky} passed only on retry (flaky): ${baseline.flakyTitles.join('; ')}`);
 }
 console.log('');
 
@@ -174,7 +174,7 @@ const results = await pool(selected, Number(args.concurrency), async (bug, i) =>
   const r = await runAgainst(bug.id, basePort + 1 + i, bug.id);
   const caught = r.failed > 0;
   const noise = r.flaky ? ` [${r.flaky} flaky, ignored]` : '';
-  console.log(`${caught ? '✅ caught' : '❌ missed'}  ${bug.id.padEnd(9)} ${caught ? `(${r.failed} failing)` : ''}${noise}`);
+  console.log(`${caught ? 'caught' : 'MISSED'}  ${bug.id.padEnd(9)} ${caught ? `(${r.failed} failing)` : ''}${noise}`);
   return { bug, caught, failures: r.failures, flaky: r.flaky };
 });
 
@@ -182,15 +182,15 @@ const caught = results.filter((r) => r.caught).length;
 const score = Math.round((caught / results.length) * 100);
 
 const md = [
-  '## 🐞 Bug Hunt Lab scorecard',
+  '## Bug Hunt Lab scorecard',
   '',
   `Suite \`${args.tests}\` (${total} tests) caught **${caught} of ${results.length} bugs (${score}%)**.`,
   '',
   '| Bug | Challenge | Category | Result | Caught by |',
   '|---|---|---|---|---|',
   ...results.map(({ bug, caught: c, failures }) =>
-    `| ${bug.id} | ${bug.challenge} | ${bug.category} | ${c ? '✅ caught' : '❌ missed'} | ${
-      c ? failures.slice(0, 2).map((t) => t.replaceAll('|', '\\|')).join('<br>') + (failures.length > 2 ? ` +${failures.length - 2} more` : '') : `💡 ${bug.hint}`
+    `| ${bug.id} | ${bug.challenge} | ${bug.category} | ${c ? 'caught' : '**missed**'} | ${
+      c ? failures.slice(0, 2).map((t) => t.replaceAll('|', '\\|')).join('<br>') + (failures.length > 2 ? ` +${failures.length - 2} more` : '') : `Hint: ${bug.hint}`
     } |`,
   ),
   '',

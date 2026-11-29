@@ -1,4 +1,4 @@
-// 👋 Your tests go in this folder. This example is here to get you started.
+// Your tests go in this folder. This example is here to get you started.
 //
 //   npm test                         run your tests against the correct app (should pass)
 //   BUGS=all npm test                run them with every bug on (should fail)

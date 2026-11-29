@@ -11,10 +11,10 @@ $ npm run scorecard -- --tests solutions/e2e
 
 Baseline (all bugs off)... 53 tests pass. ✓
 
-✅ caught  SIGNUP-1  (4 failing)
-✅ caught  CART-1    (2 failing)
-✅ caught  DATES-3   (2 failing)
-✅ caught  SEARCH-1  (1 failing)
+caught  SIGNUP-1  (4 failing)
+caught  CART-1    (2 failing)
+caught  DATES-3   (2 failing)
+caught  SEARCH-1  (1 failing)
 ...
 Score: 21/21 bugs caught (100%)
 ```
