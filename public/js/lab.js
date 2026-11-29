@@ -13,7 +13,7 @@ function header() {
   const total = config.bugs.length;
   const label = enabled.size === 0 ? 'Fixed mode: all bugs off' : `Buggy mode: ${enabled.size} of ${total} bugs on`;
   bar.innerHTML = `
-    <a href="/" class="brand">🐞 Bug Hunt Lab</a>
+    <a href="/" class="brand">Bug Hunt Lab</a>
     <span class="mode ${enabled.size ? 'buggy' : 'fixed'}" data-testid="lab-mode"></span>
     <span class="spacer"></span>`;
   bar.querySelector('.mode').textContent = label;
