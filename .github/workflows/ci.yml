@@ -25,7 +25,7 @@ jobs:
         uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
         with:
           results: |
-            junit Unit tests (node:test): reports/unit.xml
+            junit Unit tests (node test runner): reports/unit.xml
 
   e2e:
     name: Reference suite passes on the correct app
