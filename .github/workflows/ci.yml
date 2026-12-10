@@ -18,7 +18,14 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - run: npm run test:unit
+      - name: Unit tests (node:test)
+        run: mkdir -p reports && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/unit.xml "solutions/unit/*.test.js"
+      - name: Report results to the quality dashboard
+        if: always()
+        uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
+        with:
+          results: |
+            junit Unit tests (node:test): reports/unit.xml
 
   e2e:
     name: Reference suite passes on the correct app
@@ -33,7 +40,16 @@ jobs:
       - name: Dependency vulnerability audit
         run: npm audit --audit-level=high
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:solutions
+      - name: Reference suite (Playwright)
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: reports/solutions.xml
+        run: npm run test:solutions -- --reporter=list,html,junit
+      - name: Report results to the quality dashboard
+        if: always()
+        uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
+        with:
+          results: |
+            junit Reference suite on the correct app (Playwright): reports/solutions.xml
       - name: Starter tests pass too
         run: npm test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
